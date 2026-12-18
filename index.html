@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Application Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Job Application Tracker</h1>
+      <p>Track applications, interviews, and next steps in one place.</p>
+    </header>
+
+    <section class="stats" aria-label="Application statistics">
+      <div><strong id="totalCount">0</strong><span>Total</span></div>
+      <div><strong id="appliedCount">0</strong><span>Applied</span></div>
+      <div><strong id="interviewCount">0</strong><span>Interviews</span></div>
+      <div><strong id="offerCount">0</strong><span>Offers</span></div>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">Add application</h2>
+      <form id="applicationForm">
+        <input type="hidden" id="applicationId" />
+        <label>Company <input id="company" required placeholder="e.g. Rainbow Day Nursery" /></label>
+        <label>Job title <input id="title" required placeholder="e.g. Child Care Assistant" /></label>
+        <label>Location <input id="location" placeholder="e.g. Sage Creek, Winnipeg" /></label>
+        <label>Date applied <input id="date" type="date" required /></label>
+        <label>Status
+          <select id="status">
+            <option>Saved</option>
+            <option selected>Applied</option>
+            <option>Assessment</option>
+            <option>Interview</option>
+            <option>Offer</option>
+            <option>Rejected</option>
+          </select>
+        </label>
+        <label class="wide">Notes <textarea id="notes" rows="3" placeholder="Next step, contact name, interview time..."></textarea></label>
+        <div class="actions wide">
+          <button type="submit">Save application</button>
+          <button type="button" id="cancelEdit" class="secondary" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search company or job title" />
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="All">All statuses</option>
+          <option>Saved</option><option>Applied</option><option>Assessment</option>
+          <option>Interview</option><option>Offer</option><option>Rejected</option>
+        </select>
+      </div>
+      <div id="applicationList" class="list"></div>
+      <p id="emptyMessage" class="empty">No applications yet. Add your first one above.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
